@@ -69,6 +69,12 @@ The agent installs the CLI, asks which phone to use, and walks you through the s
 
 `phone-harness doctor` checks the setup. Full details: [install.md](install.md) and [setup/](setup/).
 
+**Native iPhone:** for a free device-local setup using Siri and Shortcuts, see
+[ios-native/README.md](ios-native/README.md). This requires a one-time Xcode build
+and installation, but no macOS, adb, or paid service while the iPhone is in use.
+Ordinary iOS apps cannot tap arbitrary apps or inspect arbitrary screens; native
+features are limited to actions granted by iOS.
+
 **MCP:** add `https://mcp.phone-harness.com/mcp` to any MCP client ([setup](https://github.com/phone-harness/mcp)). Cloud Android and iPhone only for now.
 
 **Hermes Agent:** `hermes plugins install phone-harness/phone-harness/integrations/hermes`. See [integrations/hermes](integrations/hermes/README.md).
