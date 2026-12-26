@@ -2,6 +2,7 @@ import AppIntents
 import EventKit
 import SwiftUI
 import UIKit
+import UserNotifications
 
 struct PhoneHarnessApp: App {
     var body: some Scene {
@@ -71,6 +72,81 @@ struct CreateReminderIntent: AppIntent {
     }
 }
 
+struct CopyPhoneTextIntent: AppIntent {
+    static let title: LocalizedStringResource = "Copy Text"
+    static let openAppWhenRun = false
+
+    @Parameter(title: "Text")
+    var text: String
+
+    func perform() async throws -> some IntentResult {
+        UIPasteboard.general.string = text
+        return .result()
+    }
+}
+
+struct SendPhoneNotificationIntent: AppIntent {
+    static let title: LocalizedStringResource = "Send Phone Notification"
+    static let openAppWhenRun = false
+
+    @Parameter(title: "Title")
+    var title: String
+
+    @Parameter(title: "Message")
+    var message: String
+
+    func perform() async throws -> some IntentResult {
+        let center = UNUserNotificationCenter.current()
+        let granted = try await center.requestAuthorization(options: [.alert, .sound])
+        guard granted else {
+            throw NSError(
+                domain: "PhoneHarness",
+                code: 4,
+                userInfo: [NSLocalizedDescriptionKey: "Notification access was not granted."]
+            )
+        }
+
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = message
+
+        let trigger = UNTimeIntervalNotificationTrigger(
+            timeInterval: 1,
+            repeats: false
+        )
+        let request = UNNotificationRequest(
+            identifier: UUID().uuidString,
+            content: content,
+            trigger: trigger
+        )
+        try await center.add(request)
+        return .result()
+    }
+}
+
+struct OpenPhoneAppIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open App or Link"
+    static let openAppWhenRun = false
+
+    @Parameter(title: "URL")
+    var urlString: String
+
+    func perform() async throws -> some IntentResult {
+        guard let url = URL(string: urlString),
+              let scheme = url.scheme?.lowercased(),
+              ["http", "https", "tel", "sms", "mailto", "maps", "shortcuts"].contains(scheme) else {
+            throw NSError(
+                domain: "PhoneHarness",
+                code: 5,
+                userInfo: [NSLocalizedDescriptionKey: "Unsupported app or link scheme."]
+            )
+        }
+
+        await UIApplication.shared.open(url)
+        return .result()
+    }
+}
+
 struct PhoneHarnessShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -90,6 +166,30 @@ struct PhoneHarnessShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Create Reminder",
             systemImageName: "checklist"
+        )
+        AppShortcut(
+            intent: CopyPhoneTextIntent(),
+            phrases: [
+                "Copy text with \(.applicationName)"
+            ],
+            shortTitle: "Copy Text",
+            systemImageName: "doc.on.clipboard"
+        )
+        AppShortcut(
+            intent: SendPhoneNotificationIntent(),
+            phrases: [
+                "Send a notification with \(.applicationName)"
+            ],
+            shortTitle: "Notification",
+            systemImageName: "bell"
+        )
+        AppShortcut(
+            intent: OpenPhoneAppIntent(),
+            phrases: [
+                "Open an app or link with \(.applicationName)"
+            ],
+            shortTitle: "Open App or Link",
+            systemImageName: "arrow.up.right.app"
         )
     }
 }

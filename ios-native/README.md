@@ -8,6 +8,9 @@ phone service.
 
 - Open an app or HTTPS URL.
 - Create a Reminder with Apple EventKit.
+- Copy text to the iPhone clipboard.
+- Schedule a local notification.
+- Open approved app and link schemes.
 - Be called by Siri and the Shortcuts app.
 - Run entirely on the iPhone after installation.
 

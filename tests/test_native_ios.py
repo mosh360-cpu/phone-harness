@@ -15,6 +15,9 @@ class NativeIosScaffold(unittest.TestCase):
             "CreateReminderIntent",
             "PhoneHarnessShortcuts",
             "requestFullAccessToReminders",
+            "CopyPhoneTextIntent",
+            "SendPhoneNotificationIntent",
+            "OpenPhoneAppIntent",
         ):
             self.assertIn(symbol, source)
 
@@ -28,6 +31,12 @@ class NativeIosScaffold(unittest.TestCase):
         source = (ROOT / "ios-native" / "AppIntents.swift").read_text()
         self.assertIn('url.scheme == "https"', source)
         self.assertIn('url.scheme == "http"', source)
+
+    def test_native_ios_source_contains_local_actions(self):
+        source = (ROOT / "ios-native" / "AppIntents.swift").read_text()
+        self.assertIn("UIPasteboard.general.string", source)
+        self.assertIn("UNUserNotificationCenter.current()", source)
+        self.assertIn("UNTimeIntervalNotificationTrigger", source)
 
 
 if __name__ == "__main__":
