@@ -4,6 +4,7 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
+@main
 struct PhoneHarnessApp: App {
     var body: some Scene {
         WindowGroup {

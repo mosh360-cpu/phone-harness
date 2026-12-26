@@ -38,6 +38,12 @@ class NativeIosScaffold(unittest.TestCase):
         self.assertIn("UNUserNotificationCenter.current()", source)
         self.assertIn("UNTimeIntervalNotificationTrigger", source)
 
+    def test_native_ios_project_scaffold_is_present(self):
+        self.assertTrue((ROOT / "ios-native" / "project.yml").is_file())
+        self.assertTrue((ROOT / "ios-native" / "Info.plist").is_file())
+        self.assertTrue((ROOT / "ios-native" / "setup-macos.sh").is_file())
+        self.assertTrue((ROOT / ".github" / "workflows" / "native-ios.yml").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

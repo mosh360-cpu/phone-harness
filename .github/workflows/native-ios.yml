@@ -1,0 +1,32 @@
+name: native-ios
+
+on:
+  pull_request:
+    paths:
+      - "ios-native/**"
+      - ".github/workflows/native-ios.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ios-native/**"
+
+jobs:
+  build-native-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios-native
+        run: xcodegen generate
+      - name: Build unsigned iPhone app
+        working-directory: ios-native
+        run: |
+          xcodebuild \
+            -project PhoneHarnessNative.xcodeproj \
+            -scheme PhoneHarnessNative \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build

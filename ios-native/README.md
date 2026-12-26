@@ -26,8 +26,8 @@ cross-app control, and is not recommended.
 Apple requires Xcode and an Apple Developer signing profile for this target.
 After adding this source to a new iOS App project:
 
-1. Set deployment target to iOS 17 or newer.
-2. Add `AppIntents.swift` to the app target.
-3. Enable **User Selected File** only if file access is needed.
-4. Build and install the app on the iPhone.
+1. On macOS, run `./ios-native/setup-macos.sh`.
+2. The script generates `PhoneHarnessNative.xcodeproj` and opens Xcode.
+3. Select an iPhone or iPhone Simulator.
+4. Build and install the app once.
 5. Open the Shortcuts app and add the `Phone Harness` intents.
