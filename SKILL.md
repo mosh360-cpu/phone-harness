@@ -62,6 +62,7 @@ no hardware and is always the fallback.
 - `app_switcher()` - Open the app switcher.
 - `wait_stable(timeout=6.0, interval=0.5, settle=2)` - Wait until the screen stops changing.
 - `wait_for_text(query, timeout=10.0, exact=False, interval=0.5)` - Poll until `query` is visible; return its box, or None.
+- `wait_for_text_gone(query, timeout=10.0, exact=False, interval=0.5)` - Poll until `query` disappears; return True/False.
 - `wait_for_app(app_id, timeout=10.0, interval=0.3)` - Poll until `app_id` is the foreground app.
 - `ui()` - The accessibility tree, where the device has one.
 - `tap_ui(query, index=0, exact=False, clickable_only=False)` - Tap an element in the accessibility tree.
