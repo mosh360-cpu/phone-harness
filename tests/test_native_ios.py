@@ -44,6 +44,12 @@ class NativeIosScaffold(unittest.TestCase):
         self.assertTrue((ROOT / "ios-native" / "setup-macos.sh").is_file())
         self.assertTrue((ROOT / ".github" / "workflows" / "native-ios.yml").is_file())
 
+    def test_direct_iphone_pwa_is_present(self):
+        pwa = ROOT / "docs" / "iphone-pwa"
+        for name in ("index.html", "app.js", "styles.css", "manifest.webmanifest", "sw.js"):
+            self.assertTrue((pwa / name).is_file())
+        self.assertTrue((ROOT / ".github" / "workflows" / "pages.yml").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
