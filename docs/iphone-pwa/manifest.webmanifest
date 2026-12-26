@@ -1,0 +1,10 @@
+{
+  "name": "Phone Harness iPhone",
+  "short_name": "Phone Harness",
+  "description": "Local iPhone actions for links, text, notifications, and tasks.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": []
+}
